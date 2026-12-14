@@ -1,0 +1,22 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: medibridge-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: medibridge
+      POSTGRES_USER: medibridge
+      POSTGRES_PASSWORD: medibridge_dev_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - medibridge_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U medibridge -d medibridge"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  medibridge_pgdata:
+
